@@ -1,0 +1,1312 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>合康富乐品牌一致性与视觉规范</title>
+  <style>
+    :root {
+      --brand-orange: #F7A420;
+      --brand-orange-light: #FDDFA0;
+      --brand-orange-dark: #C47D0E;
+      --brand-blue: #1DA3DD;
+      --brand-blue-light: #B8E3F5;
+      --brand-blue-dark: #1F7FAA;
+      --ink-900: #183247;
+      --ink-700: #4B6476;
+      --ink-500: #7C95A7;
+      --line: #D9E2EA;
+      --paper: #F7F9FC;
+      --white: #FFFFFF;
+      --shadow-soft: 0 18px 50px rgba(31, 127, 170, 0.10);
+      --shadow-card: 0 8px 28px rgba(31, 127, 170, 0.08);
+      --radius-lg: 28px;
+      --radius-md: 18px;
+      --radius-sm: 12px;
+      --max-width: 1180px;
+      --font-zh: "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+      --font-en: "Avenir Next", "Helvetica Neue", Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-zh);
+      color: var(--ink-900);
+      background:
+        radial-gradient(circle at top right, rgba(247, 164, 32, 0.16), transparent 28%),
+        radial-gradient(circle at left 20%, rgba(58, 171, 220, 0.12), transparent 30%),
+        linear-gradient(180deg, #FDFEFE 0%, var(--paper) 42%, #F7FBFE 100%);
+      line-height: 1.7;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .shell {
+      width: min(var(--max-width), calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .hero-wrap {
+      padding: 32px 0 18px;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #0F7DB3 0%, var(--brand-blue) 45%, #70C4E7 100%);
+      border-radius: 36px;
+      padding: 56px;
+      color: var(--white);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .hero::before,
+    .hero::after {
+      content: "";
+      position: absolute;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.10);
+      pointer-events: none;
+    }
+
+    .hero::before {
+      width: 420px;
+      height: 420px;
+      right: -120px;
+      top: -160px;
+    }
+
+    .hero::after {
+      width: 320px;
+      height: 320px;
+      left: -90px;
+      bottom: -140px;
+      background: rgba(247, 164, 32, 0.16);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      background: rgba(255, 255, 255, 0.12);
+      font-size: 12px;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 28px;
+      align-items: end;
+    }
+
+    .hero h1 {
+      font-family: var(--font-en);
+      font-size: clamp(42px, 6vw, 72px);
+      line-height: 0.95;
+      letter-spacing: -2px;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 span {
+      color: #FFE0A1;
+    }
+
+    .hero h2 {
+      font-size: clamp(24px, 3vw, 34px);
+      line-height: 1.2;
+      margin-bottom: 18px;
+      font-weight: 700;
+    }
+
+    .hero p {
+      max-width: 640px;
+      font-size: 16px;
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .hero-card {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 24px;
+      padding: 22px;
+      backdrop-filter: blur(12px);
+    }
+
+    .hero-card .meta-label {
+      font-size: 12px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.72);
+      margin-bottom: 10px;
+    }
+
+    .hero-logo {
+      background: rgba(255, 255, 255, 0.96);
+      border-radius: 20px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+
+    .hero-meta {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      font-size: 13px;
+    }
+
+    .hero-meta div {
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .nav-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(14px);
+      background: rgba(247, 251, 254, 0.84);
+      border-bottom: 1px solid rgba(216, 229, 238, 0.85);
+    }
+
+    .nav {
+      width: min(var(--max-width), calc(100% - 40px));
+      margin: 0 auto;
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 10px 0;
+    }
+
+    .nav a {
+      white-space: nowrap;
+      padding: 10px 14px;
+      font-size: 13px;
+      color: var(--ink-700);
+      border-radius: 999px;
+      transition: 0.2s ease;
+    }
+
+    .nav a:hover {
+      background: rgba(58, 171, 220, 0.12);
+      color: var(--brand-blue-dark);
+    }
+
+    section {
+      padding: 68px 0 0;
+    }
+
+    .section-head {
+      margin-bottom: 28px;
+    }
+
+    .section-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--brand-blue-dark);
+      font-size: 12px;
+      letter-spacing: 1.7px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      font-weight: 700;
+    }
+
+    .section-kicker::before {
+      content: "";
+      width: 22px;
+      height: 2px;
+      border-radius: 999px;
+      background: var(--brand-orange);
+    }
+
+    .section-head h3 {
+      font-size: clamp(28px, 4vw, 42px);
+      line-height: 1.12;
+      margin-bottom: 10px;
+    }
+
+    .section-head p {
+      max-width: 720px;
+      color: var(--ink-700);
+      font-size: 16px;
+    }
+
+    .panel,
+    .card,
+    .metric,
+    .checklist,
+    .touchpoint,
+    .swatch,
+    .rule-box,
+    .example-box,
+    .usage-box {
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+    }
+
+    .panel {
+      padding: 30px;
+    }
+
+    .grid-2,
+    .grid-3,
+    .grid-4 {
+      display: grid;
+      gap: 20px;
+    }
+
+    .grid-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .grid-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .grid-4 {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .pill.blue {
+      background: rgba(58, 171, 220, 0.12);
+      color: var(--brand-blue-dark);
+    }
+
+    .pill.orange {
+      background: rgba(247, 164, 32, 0.14);
+      color: var(--brand-orange-dark);
+    }
+
+    .principle {
+      padding: 24px;
+    }
+
+    .principle strong {
+      display: block;
+      font-size: 18px;
+      margin-bottom: 10px;
+    }
+
+    .principle p,
+    .card p,
+    .rule-box p,
+    .usage-box p,
+    .metric p {
+      color: var(--ink-700);
+      font-size: 14px;
+    }
+
+    .strategy-stack {
+      display: grid;
+      gap: 14px;
+    }
+
+    .stack-row {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: 18px;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .stack-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .stack-row:first-child {
+      padding-top: 0;
+    }
+
+    .stack-label {
+      font-size: 13px;
+      color: var(--ink-500);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 700;
+    }
+
+    .stack-content strong {
+      display: block;
+      font-size: 18px;
+      margin-bottom: 6px;
+    }
+
+    .quote-box {
+      margin-top: 24px;
+      padding: 28px;
+      border-radius: 24px;
+      background: linear-gradient(135deg, rgba(58, 171, 220, 0.10), rgba(247, 164, 32, 0.10));
+      border: 1px solid rgba(58, 171, 220, 0.18);
+    }
+
+    .quote-box p {
+      font-size: 22px;
+      line-height: 1.5;
+      color: var(--ink-900);
+      font-weight: 700;
+    }
+
+    .voice-card {
+      padding: 24px;
+    }
+
+    .voice-card h4,
+    .touchpoint h4,
+    .rule-box h4,
+    .usage-box h4,
+    .checklist h4,
+    .example-box h4 {
+      font-size: 18px;
+      margin-bottom: 10px;
+    }
+
+    .voice-meter {
+      margin-top: 14px;
+      height: 10px;
+      border-radius: 999px;
+      background: #EAF4FA;
+      overflow: hidden;
+    }
+
+    .voice-meter span {
+      display: block;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--brand-blue) 0%, var(--brand-orange) 100%);
+    }
+
+    .compare {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .example-box {
+      padding: 24px;
+    }
+
+    .example-box.good {
+      border-color: rgba(58, 171, 220, 0.28);
+      background: rgba(58, 171, 220, 0.07);
+    }
+
+    .example-box.bad {
+      border-color: rgba(247, 164, 32, 0.28);
+      background: rgba(247, 164, 32, 0.08);
+    }
+
+    .example-line {
+      padding: 12px 0;
+      border-top: 1px solid rgba(24, 50, 71, 0.08);
+      font-size: 14px;
+      color: var(--ink-700);
+    }
+
+    .example-line:first-of-type {
+      border-top: none;
+      padding-top: 4px;
+    }
+
+    .matrix {
+      overflow: hidden;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    th,
+    td {
+      padding: 15px 16px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: rgba(58, 171, 220, 0.08);
+      color: var(--ink-900);
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .logo-stage {
+      padding: 34px;
+    }
+
+    .logo-frame {
+      position: relative;
+      min-height: 240px;
+      border-radius: 24px;
+      background: linear-gradient(180deg, #FFFFFF 0%, #F8FCFF 100%);
+      border: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 34px;
+    }
+
+    .logo-frame.dark {
+      background: linear-gradient(180deg, #1978A6 0%, #145F82 100%);
+    }
+
+    .logo-frame.orange {
+      background: linear-gradient(180deg, #F7A420 0%, #E0930B 100%);
+    }
+
+    .logo-safe {
+      position: absolute;
+      inset: 20px;
+      border: 2px dashed rgba(58, 171, 220, 0.28);
+      border-radius: 18px;
+      pointer-events: none;
+    }
+
+    .logo-frame.dark .logo-safe,
+    .logo-frame.orange .logo-safe {
+      border-color: rgba(255, 255, 255, 0.22);
+    }
+
+    .usage-box,
+    .rule-box,
+    .checklist,
+    .touchpoint {
+      padding: 24px;
+    }
+
+    .subnote {
+      color: var(--ink-500);
+      font-size: 13px;
+      margin-top: 8px;
+    }
+
+    .logo-specs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .metric {
+      padding: 20px;
+    }
+
+    .metric strong {
+      display: block;
+      font-size: 28px;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .swatch {
+      overflow: hidden;
+    }
+
+    .swatch-top {
+      height: 130px;
+      padding: 18px;
+      display: flex;
+      align-items: end;
+      color: var(--white);
+      font-family: var(--font-en);
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+    }
+
+    .swatch-body {
+      padding: 18px;
+      display: grid;
+      gap: 8px;
+      font-size: 14px;
+      color: var(--ink-700);
+    }
+
+    .type-sample {
+      padding: 26px;
+      min-height: 100%;
+    }
+
+    .type-sample .latin {
+      font-family: var(--font-en);
+      font-size: 30px;
+      letter-spacing: -0.6px;
+      margin-bottom: 10px;
+    }
+
+    .type-sample .han {
+      font-size: 28px;
+      line-height: 1.35;
+      margin-bottom: 12px;
+      font-weight: 700;
+    }
+
+    .layout-demo {
+      padding: 28px;
+      display: grid;
+      gap: 18px;
+    }
+
+    .layout-demo .band {
+      height: 16px;
+      border-radius: 999px;
+      background: rgba(58, 171, 220, 0.12);
+    }
+
+    .layout-demo .band.orange {
+      width: 42%;
+      background: rgba(247, 164, 32, 0.18);
+    }
+
+    .layout-demo .band.blue {
+      width: 88%;
+    }
+
+    .layout-demo .band.gray {
+      width: 68%;
+      background: rgba(124, 149, 167, 0.16);
+    }
+
+    .image-rule {
+      padding: 24px;
+    }
+
+    .image-rule ul,
+    .checklist ul,
+    .usage-box ul,
+    .rule-box ul {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .image-rule li,
+    .checklist li,
+    .usage-box li,
+    .rule-box li {
+      position: relative;
+      padding-left: 18px;
+      color: var(--ink-700);
+      font-size: 14px;
+    }
+
+    .image-rule li::before,
+    .checklist li::before,
+    .usage-box li::before,
+    .rule-box li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 10px;
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--brand-orange);
+    }
+
+    .touchpoint {
+      min-height: 100%;
+    }
+
+    .touchpoint .tag {
+      display: inline-flex;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(58, 171, 220, 0.10);
+      color: var(--brand-blue-dark);
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .governance {
+      margin-bottom: 80px;
+    }
+
+    .footer {
+      padding: 40px 0 70px;
+    }
+
+    .footer-box {
+      border-top: 1px solid var(--line);
+      padding-top: 24px;
+      color: var(--ink-500);
+      font-size: 13px;
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 980px) {
+      .hero {
+        padding: 34px;
+        border-radius: 28px;
+      }
+
+      .hero-grid,
+      .grid-2,
+      .grid-3,
+      .grid-4,
+      .compare,
+      .logo-specs {
+        grid-template-columns: 1fr;
+      }
+
+      .stack-row {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+
+      .hero-meta {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .shell,
+      .nav {
+        width: min(var(--max-width), calc(100% - 24px));
+      }
+
+      .hero {
+        padding: 24px;
+      }
+
+      .hero h1 {
+        letter-spacing: -1px;
+      }
+
+      section {
+        padding-top: 54px;
+      }
+
+      .panel,
+      .voice-card,
+      .usage-box,
+      .rule-box,
+      .checklist,
+      .touchpoint,
+      .example-box,
+      .image-rule,
+      .type-sample,
+      .layout-demo,
+      .metric {
+        padding: 20px;
+      }
+
+      th,
+      td {
+        padding: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="hero-wrap">
+    <div class="shell">
+      <header class="hero">
+        <div class="eyebrow">Brand Consistency System</div>
+        <div class="hero-grid">
+          <div>
+            <h1>COMFORT <span>PET</span></h1>
+            <h2>合康富乐品牌一致性与视觉规范</h2>
+            <p>这份新规范基于现有视觉标准整理升级，并与企业战略定位保持一致：以比较医学反向转化与数智化服务赋能宠物医疗，在官网、社媒、销售物料、客服沟通与线下场景中，统一传递专业、可信赖且有温度的品牌体验。</p>
+            <div class="pill-row">
+              <span class="pill blue">统一品牌声音</span>
+              <span class="pill orange">严格 logo 管理</span>
+              <span class="pill blue">跨渠道执行标准</span>
+              <span class="pill orange">可落地治理机制</span>
+            </div>
+          </div>
+          <div class="hero-card">
+            <div class="meta-label">Primary Signature</div>
+            <div class="hero-logo">
+              <img src="materials/logos/合康富乐logo-横版.png" alt="合康富乐横版Logo">
+            </div>
+            <div class="hero-meta">
+              <div>版本：V1.0<br>日期：2026 年 5 月</div>
+              <div>适用：合康富乐品牌相关宣传</div>
+            </div>
+          </div>
+        </div>
+      </header>
+    </div>
+  </div>
+
+  <div class="nav-wrap">
+    <nav class="nav">
+      <a href="#strategy">01 一致性策略</a>
+      <a href="#voice">02 品牌声音</a>
+      <a href="#logo">03 Logo 规范</a>
+      <a href="#color">04 色彩系统</a>
+      <a href="#type">05 字体与版式</a>
+      <a href="#imagery">06 图像与图形</a>
+      <a href="#touchpoints">07 渠道执行</a>
+      <a href="#governance">08 资产治理</a>
+    </nav>
+  </div>
+
+  <main class="shell">
+    <section id="strategy">
+      <div class="section-head">
+        <div class="section-kicker">Chapter 01</div>
+        <h3>品牌一致性策略</h3>
+        <p>品牌一致性不是“所有内容长得一样”，而是让每一个触点都围绕同一套战略、语气与识别系统展开。合康富乐需要同时表达清楚“比较医学转化与数智赋能的专业能力”以及“让宠物与家庭更舒适健康”的品牌关怀。</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card principle">
+          <strong>统一识别</strong>
+          <p>所有渠道优先使用统一 logo、统一主色、统一字体层级。用户在 3 秒内就应能判断“这是合康富乐”。</p>
+        </div>
+        <div class="card principle">
+          <strong>统一承诺</strong>
+          <p>无论是广告、科普、客服还是销售方案，都应围绕“专业、温暖、可信赖的宠物健康伙伴”这一核心承诺。</p>
+        </div>
+        <div class="card principle">
+          <strong>统一体验</strong>
+          <p>内容语气可因渠道而微调，但不能忽冷忽热、忽专业忽娱乐，避免品牌人格割裂。</p>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-top: 24px;">
+        <div class="strategy-stack">
+          <div class="stack-row">
+            <div class="stack-label">品牌宗旨</div>
+            <div class="stack-content">
+              <strong>通过比较医学反向转化及技术创新，建立便捷、高效、可信赖的宠物医疗解决方案。</strong>
+              <p>这是企业使命，也是品牌对外表达的总原则。所有视觉与内容都应服务于“降低先进技术使用门槛、提升宠物医疗效率与信任感”这一目标。</p>
+            </div>
+          </div>
+          <div class="stack-row">
+            <div class="stack-label">品牌定位</div>
+            <div class="stack-content">
+              <strong>比较医学研究 + 数智服务转化平台，赋能宠物医疗健康。</strong>
+              <p>区别于单一门店品牌或单一工具产品，合康富乐应持续强调“研究、技术、赋能”三轮驱动的平台型能力。</p>
+            </div>
+          </div>
+          <div class="stack-row">
+            <div class="stack-label">品牌愿景</div>
+            <div class="stack-content">
+              <strong>赋能商家；让宠物与家庭更舒适健康。</strong>
+              <p>品牌在对外传播时，需要把 B 端赋能价值与 C 端健康收益串联起来，既讲行业升级，也讲真实家庭获得的安心体验。</p>
+          </div>
+          </div>
+          <div class="stack-row">
+            <div class="stack-label">品牌个性</div>
+            <div class="stack-content">
+              <strong>温暖、专业、清晰、可靠。</strong>
+              <p>可以友好，但不能轻浮；可以亲近，但不能失去医疗服务应有的判断力与稳重感。</p>
+            </div>
+          </div>
+          <div class="stack-row">
+            <div class="stack-label">品牌原则</div>
+            <div class="stack-content">
+              <strong>先专业转化，再清晰表达；先建立信任，再推动行动；先真实落地，再扩大传播。</strong>
+              <p>这三条原则同时适用于文案、设计、服务话术与对外合作材料，是把企业战略翻译成品牌执行的判断基准。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="quote-box">
+          <p>“让每一位合作商家看到技术转化与数智赋能的价值，也让每一个宠物家庭感受到更便捷、高效、可信赖的健康解决方案。”</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="voice">
+      <div class="section-head">
+        <div class="section-kicker">Chapter 02</div>
+        <h3>品牌声音与表达方式</h3>
+        <p>品牌声音是合康富乐最容易在不同渠道中失真的部分。统一语气，可以把“比较医学反向转化”“数智化赋能”“宠物家庭健康价值”三层信息讲成同一个品牌故事。</p>
+      </div>
+
+      <div class="grid-4">
+        <div class="voice-card card">
+          <h4>专业可信</h4>
+          <p>表达要准确、可理解，尽量把专业术语翻译成宠主能听懂的话。</p>
+          <div class="voice-meter"><span style="width: 92%;"></span></div>
+        </div>
+        <div class="voice-card card">
+          <h4>温暖关怀</h4>
+          <p>每次沟通都应体现“理解宠主情绪”，避免只有结论没有情感回应。</p>
+          <div class="voice-meter"><span style="width: 86%;"></span></div>
+        </div>
+        <div class="voice-card card">
+          <h4>清晰直接</h4>
+          <p>少空话，少夸张修辞，多用明确建议、步骤与结果导向表达。</p>
+          <div class="voice-meter"><span style="width: 88%;"></span></div>
+        </div>
+        <div class="voice-card card">
+          <h4>积极稳妥</h4>
+          <p>面对风险信息时既不恐吓，也不轻描淡写，而是提供可执行的下一步。</p>
+          <div class="voice-meter"><span style="width: 82%;"></span></div>
+        </div>
+      </div>
+
+      <div class="compare" style="margin-top: 24px;">
+        <div class="example-box good">
+          <h4>推荐表达</h4>
+          <div class="example-line">“我们理解您现在会担心，先别着急，这个情况通常可以通过进一步检查明确原因。”</div>
+          <div class="example-line">“疫苗加强时间快到了，我们已经为您整理好建议接种时间，方便您提前安排。”</div>
+          <div class="example-line">“这是一个需要专业判断的症状，我们建议今天尽快到院，由医生进一步评估。”</div>
+        </div>
+        <div class="example-box bad">
+          <h4>避免表达</h4>
+          <div class="example-line">“这个问题很简单，不用担心。”</div>
+          <div class="example-line">“不来就会有很大风险，请立刻处理。”</div>
+          <div class="example-line">“全城第一、全国领先、绝对有效。”</div>
+        </div>
+      </div>
+
+      <div class="panel matrix" style="margin-top: 24px;">
+        <table>
+          <thead>
+            <tr>
+              <th>渠道</th>
+              <th>核心语气</th>
+              <th>表达重点</th>
+              <th>执行提醒</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>官网</td>
+              <td>专业、清晰、可信</td>
+              <td>突出比较医学转化能力、服务流程、平台价值与品牌承诺</td>
+              <td>避免营销腔过重，强调长期信任</td>
+            </tr>
+            <tr>
+              <td>微信公众号</td>
+              <td>专业、实用、解释型</td>
+              <td>面向专业兽医的健康科普、案例教育、创新技术解释、诊疗交流</td>
+              <td>专业性优先，标题可清晰直接，正文需有据可循</td>
+            </tr>
+            <tr>
+              <td>小红书 / 知乎 / 哔哩哔哩</td>
+              <td>克制、专业、友好</td>
+              <td>以专业知识输出、项目说明和品牌认知建立为主</td>
+              <td>当前非重点运营渠道，保持统一品牌露出即可，避免风格漂移</td>
+            </tr>
+            <tr>
+              <td>客服 / 私域沟通</td>
+              <td>耐心、共情、解决导向</td>
+              <td>先确认需求与情绪，再给建议、转诊动作与可信说明</td>
+              <td>统一问候语、转诊语和风险提示话术</td>
+            </tr>
+            <tr>
+              <td>销售提案 / PPT</td>
+              <td>稳健、数据化、结构化</td>
+              <td>体现研究、技术、赋能三轮驱动和平台合作价值</td>
+              <td>少口号，多事实、流程与案例结果</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="logo">
+      <div class="section-head">
+        <div class="section-kicker">Chapter 03</div>
+        <h3>Logo 使用规范</h3>
+        <p>Logo 是品牌识别中最不可替代的资产。作为“先进医疗技术/产品数智化赋能宠物医疗”这一企业定位的视觉入口，所有品牌物料都应优先使用官方原始文件，禁止重绘、描边、换色、变形或局部拆分。</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="panel logo-stage">
+          <div class="logo-frame">
+            <div class="logo-safe"></div>
+            <img src="materials/logos/合康富乐logo-横版.png" alt="合康富乐横版Logo标准版" style="width: min(88%, 700px);">
+          </div>
+          <div class="subnote">横版标准版：首选用于官网页眉、PPT 封面、宣传页页脚、海报、易拉宝、名片与合作提案。</div>
+        </div>
+
+        <div class="panel logo-stage">
+          <div class="logo-frame">
+            <div class="logo-safe"></div>
+            <img src="materials/logos/合康富乐logo-方形.png" alt="合康富乐方形Logo主图" style="width: min(70%, 360px);">
+          </div>
+          <div class="subnote">方形主图：用于社媒头像、封面角标、视频片头、应用图标或空间受限的识别位。</div>
+        </div>
+      </div>
+
+      <div class="logo-specs">
+        <div class="metric">
+          <strong>1x</strong>
+          <p>最小安全留白建议以 logo 图形外缘的 1 倍基准单位计算，任何文字或图形不得侵入安全区。</p>
+        </div>
+        <div class="metric">
+          <strong>160 px</strong>
+          <p>横版 logo 数字场景最小建议宽度；如小于此尺寸，请改用方形主图或更高分辨率输出。</p>
+        </div>
+        <div class="metric">
+          <strong>64 px</strong>
+          <p>方形主图在头像、角标等场景的最小建议尺寸。更小场景需优先测试识别度。</p>
+        </div>
+      </div>
+
+      <div class="grid-3" style="margin-top: 24px;">
+        <div class="usage-box">
+          <h4>推荐背景</h4>
+          <ul>
+            <li>白色或接近白色的浅色背景是首选。</li>
+            <li>品牌蓝深底可使用反白处理后的官方版本。</li>
+            <li>品牌橙底仅用于强调场景，需保证边界清晰。</li>
+          </ul>
+        </div>
+        <div class="usage-box">
+          <h4>禁止行为</h4>
+          <ul>
+            <li>禁止拉伸、压缩、倾斜、裁切或添加阴影发光。</li>
+            <li>禁止替换为近似色、渐变色、描边版或立体版。</li>
+            <li>禁止将 logo 置于复杂照片高对比区域而无保护底。</li>
+          </ul>
+        </div>
+        <div class="usage-box">
+          <h4>资产要求</h4>
+          <ul>
+            <li>内部统一使用官方导出的 PNG / SVG 母版。</li>
+            <li>不得从 PPT、微信截图或网页上二次截取 logo。</li>
+            <li>外部供应商交付前必须通过品牌方资产核验。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top: 24px;">
+        <div class="panel logo-stage">
+          <div class="logo-frame dark">
+            <div class="logo-safe"></div>
+            <img src="materials/logos/合康富乐logo-横版.png" alt="合康富乐横版Logo深色底示意" style="width: min(88%, 700px); filter: brightness(1.1);">
+          </div>
+          <div class="subnote">深色底示意：用于蓝色大底时，应确保四周留白充足，并优先测试投屏、印刷与移动端清晰度。</div>
+        </div>
+        <div class="panel logo-stage">
+          <div class="logo-frame orange">
+            <div class="logo-safe"></div>
+            <img src="materials/logos/合康富乐logo-横版.png" alt="合康富乐横版Logo橙色底示意" style="width: min(88%, 700px); filter: brightness(1.06);">
+          </div>
+          <div class="subnote">强调底色示意：品牌橙只建议局部使用，不应让品牌视觉长期偏向促销感或儿童化。</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="color">
+      <div class="section-head">
+        <div class="section-kicker">Chapter 04</div>
+        <h3>品牌色彩系统</h3>
+        <p>品牌色彩系统采用“主蓝 + 深蓝 + 浅蓝辅助 + 橙色点亮 + 中性色承托”的结构。主蓝保留识别度和科技感，但比高纯度亮蓝更柔和，与深蓝和浅蓝保持同一视觉家族；中性色系统用于浅灰底、边框、正文和大面积信息承托。</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="swatch">
+          <div class="swatch-top" style="background:#1DA3DD;">Brand Blue</div>
+          <div class="swatch-body">
+            <div>HEX：#1DA3DD</div>
+            <div>RGB：29 / 163 / 221</div>
+            <div>用途：第一主色，用于主视觉、一级标题、按钮、图表主线和品牌高识别区域</div>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-top" style="background:#1F7FAA;">Deep Blue</div>
+          <div class="swatch-body">
+            <div>HEX：#1F7FAA</div>
+            <div>RGB：31 / 127 / 170</div>
+            <div>用途：结构承托色，用于导航、页眉、章节标签、局部信息块和重点模块，不作为普通内容页的大面积满版背景色</div>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-top" style="background:#B8E3F5; color:#4B6476;">Light Brand Blue</div>
+          <div class="swatch-body">
+            <div>HEX：#B8E3F5</div>
+            <div>RGB：184 / 227 / 245</div>
+            <div>用途：浅层辅助蓝，用于浅底卡片、标签底、弱提示和科技氛围铺陈，不再作为第二个强蓝使用</div>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-top" style="background:#F7A420;">Brand Orange</div>
+          <div class="swatch-body">
+            <div>HEX：#F7A420</div>
+            <div>RGB：247 / 164 / 32</div>
+            <div>用途：关怀提醒、行动按钮、标签高亮、局部点亮</div>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-top" style="background:#FDDFA0; color:#7A5607;">Warm Light</div>
+          <div class="swatch-body">
+            <div>HEX：#FDDFA0</div>
+            <div>RGB：253 / 223 / 160</div>
+            <div>用途：辅助底色、浅色卡片、柔和氛围区</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-3" style="margin-top: 24px;">
+        <div class="rule-box">
+          <h4>色彩比例</h4>
+          <p>建议主蓝 #1DA3DD 占 30% 至 40%，深蓝占 15% 至 20%，中性色占 25% 至 35%，橙色占 10% 至 15%，浅蓝辅助占 8% 以内。橙色用于点亮，而不是全面铺满。</p>
+        </div>
+        <div class="rule-box">
+          <h4>可读性原则</h4>
+          <p>正文优先使用深灰或深蓝，不建议使用品牌橙作为小号正文颜色。主蓝适合标题、按钮和重点标识，不建议大段正文直接使用主蓝；Deep Blue 更适合做局部结构色，不建议在 PPT 内容页、长文单页或多信息页面中整页满铺。</p>
+        </div>
+        <div class="rule-box">
+          <h4>禁用提醒</h4>
+          <p>禁止新增紫色、红色、荧光绿等抢夺主识别的颜色作为常规主视觉；促销场景也必须回到品牌蓝橙体系内解决，不可绕开新主蓝体系另起色彩语言。</p>
+        </div>
+      </div>
+
+      <div class="grid-4" style="margin-top: 24px;">
+        <div class="swatch">
+          <div class="swatch-top" style="background:#FFFFFF; color:#4B6476; border-bottom:1px solid #D9E2EA;">White</div>
+          <div class="swatch-body">
+            <div>HEX：#FFFFFF</div>
+            <div>RGB：255 / 255 / 255</div>
+            <div>用途：页面主背景、留白区、内容卡片</div>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-top" style="background:#F7F9FC; color:#4B6476;">Soft Gray</div>
+          <div class="swatch-body">
+            <div>HEX：#F7F9FC</div>
+            <div>RGB：247 / 249 / 252</div>
+            <div>用途：浅灰底、模块背景、大面积信息承托</div>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-top" style="background:#D9E2EA; color:#4B6476;">Border Gray</div>
+          <div class="swatch-body">
+            <div>HEX：#D9E2EA</div>
+            <div>RGB：217 / 226 / 234</div>
+            <div>用途：分割线、表格线、边框、弱分层</div>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-top" style="background:#4B6476;">Text Gray</div>
+          <div class="swatch-body">
+            <div>HEX：#4B6476</div>
+            <div>RGB：75 / 100 / 118</div>
+            <div>用途：正文、说明文字、次级标题</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top: 24px;">
+        <div class="rule-box">
+          <h4>中性色使用建议</h4>
+          <p>当页面信息密度较高时，优先用 White、Soft Gray 和 Border Gray 建立秩序，再用主蓝和橙色做重点。这样可以避免整页蓝色过多，保持医疗科技品牌的克制感。</p>
+        </div>
+        <div class="rule-box">
+          <h4>蓝色协同关系</h4>
+          <p>主蓝负责识别和动作，深蓝负责结构和承托，浅蓝只负责辅助和柔化。浅蓝应明显退到背景和弱提示层，不再与主蓝形成同等视觉分量；Deep Blue 在官网、PPT、公众号头图区、数据卡片和线下导视中都应以“局部承托”方式出现，而不是成为常规整页底色。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="type">
+      <div class="section-head">
+        <div class="section-kicker">Chapter 05</div>
+        <h3>字体与版式规范</h3>
+        <p>字体系统需要服务于“专业清晰 + 温暖亲和”的双重气质。页面层级应简洁，避免过度花哨的字体混搭或广告式挤压排版。</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="type-sample card">
+          <div class="latin">COMFORT PET</div>
+          <div class="han">合康富乐，让专业与陪伴并行。</div>
+          <p>中文推荐使用 PingFang SC、Noto Sans SC、微软雅黑等现代无衬线字体；英文推荐 Avenir Next、Helvetica Neue 等清晰中性字族。</p>
+        </div>
+        <div class="layout-demo card">
+          <div class="band orange"></div>
+          <div class="band blue"></div>
+          <div class="band gray"></div>
+          <div class="band blue" style="width: 78%;"></div>
+          <p style="color: var(--ink-700); font-size: 14px;">版式建议使用宽松留白、清晰区块、少而准的强调色。合康富乐的视觉语感应更接近“高质量服务品牌”，而不是“低价促销海报”。</p>
+        </div>
+      </div>
+
+      <div class="grid-3" style="margin-top: 24px;">
+        <div class="rule-box">
+          <h4>标题层级</h4>
+          <p>主标题建议 36 至 52 px，副标题 22 至 28 px，正文 14 至 16 px。尽量控制在 3 级以内，减少页面噪音。</p>
+        </div>
+        <div class="rule-box">
+          <h4>段落规则</h4>
+          <p>中文正文建议 1.6 至 1.8 倍行高，段间距大于字间距；避免满屏长句，优先用短句和分段提高理解效率。</p>
+        </div>
+        <div class="rule-box">
+          <h4>版式习惯</h4>
+          <p>重点信息左对齐优先，卡片之间保持统一圆角和边距。不要频繁使用描边字、阴影字、渐变字和艺术字。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="imagery">
+      <div class="section-head">
+        <div class="section-kicker">Chapter 06</div>
+        <h3>图像与图形风格</h3>
+        <p>图像风格会直接影响品牌的“温度”判断。合康富乐的图片和图形应体现真实医疗环境中的洁净感、安心感和人与宠物之间的情感连接。</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="image-rule card">
+          <h4>摄影方向</h4>
+          <ul>
+            <li>优先使用真实宠物、宠主、医生互动场景。</li>
+            <li>光线干净、色温偏自然，避免过重滤镜。</li>
+            <li>医疗场景强调专业流程，不制造紧张感。</li>
+          </ul>
+        </div>
+        <div class="image-rule card">
+          <h4>插画与图标</h4>
+          <ul>
+            <li>线条圆润、结构清晰，与 logo 的友好感保持一致。</li>
+            <li>图标尽量使用品牌蓝为主，橙色辅助点亮。</li>
+            <li>避免使用过度幼态化、卡通化的二次元插画。</li>
+          </ul>
+        </div>
+        <div class="image-rule card">
+          <h4>信息图表</h4>
+          <ul>
+            <li>图表配色回归品牌蓝橙体系，辅助中性色即可。</li>
+            <li>标签、图例和数据说明必须清晰可读。</li>
+            <li>医疗数据表达以可信和严谨优先于炫技动效。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="touchpoints">
+      <div class="section-head">
+        <div class="section-kicker">Chapter 07</div>
+        <h3>主要渠道执行标准</h3>
+        <p>品牌不统一通常不是因为“没有规范”，而是因为没有把战略定位翻译成不同团队能执行的动作。下面的矩阵可以直接作为跨部门使用清单。</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="touchpoint">
+          <div class="tag">官网</div>
+          <h4>用清晰结构传达专业度</h4>
+          <p>页眉统一使用横版 logo，按钮、导航、表单等核心交互统一品牌蓝。页面文案避免夸张话术，首屏必须在 5 秒内说清楚“比较医学转化 + 数智赋能”的平台价值。</p>
+        </div>
+        <div class="touchpoint">
+          <div class="tag">微信公众号</div>
+          <h4>让科普更有陪伴感</h4>
+          <p>文章封面尽量保持统一模板，内容重点面向专业兽医，突出学术性、实用性和专业判断。标题避免标题党，正文需结构清楚、表达准确，并保持统一品牌露出。</p>
+        </div>
+        <div class="touchpoint">
+          <div class="tag">小红书 / 知乎 / 哔哩哔哩</div>
+          <h4>保持基础露出与专业一致性</h4>
+          <p>这些渠道目前不是重点运营方向，建议优先保证头像、封面、简介、栏目头图与内容模板的统一性，以稳定输出专业品牌形象为主，不做过度娱乐化尝试。</p>
+        </div>
+        <div class="touchpoint">
+          <div class="tag">销售提案 / PPT</div>
+          <h4>建立可信赖的机构形象</h4>
+          <p>封面、章节页、数据页、案例页采用统一母版。优先讲研究基础、技术转化路径、赋能方案与商业价值，每页只保留一个视觉重点，避免大量装饰造成廉价感。</p>
+        </div>
+        <div class="touchpoint">
+          <div class="tag">线下物料</div>
+          <h4>强化“洁净、安心、标准化”感受</h4>
+          <p>海报、导视、展架、胸牌、包装等场景中，logo、色值与字体必须统一，视觉上更接近专业医疗科技服务品牌，而不是普通宠物零售品牌。印刷前需做色彩打样确认。</p>
+        </div>
+        <div class="touchpoint">
+          <div class="tag">客服与私域</div>
+          <h4>把品牌声音变成固定话术</h4>
+          <p>建立欢迎语、预约提醒、检查反馈、风险说明、售后回访等标准文案库，避免每位同事自由发挥导致风格分裂，并把“便捷、高效、可信赖”落到具体句式中。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="governance" class="governance">
+      <div class="section-head">
+        <div class="section-kicker">Chapter 08</div>
+        <h3>品牌资产治理与协作机制</h3>
+        <p>真正让品牌长期统一的，不是这份文档本身，而是品牌资产的审核机制、模板管理和跨团队协作流程。</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="checklist">
+          <h4>发布前检查清单</h4>
+          <ul>
+            <li>是否使用了官方 logo 文件，而不是截图或旧版本。</li>
+            <li>色值、字体、按钮、标题层级是否符合统一规范。</li>
+            <li>文案是否符合“专业、温暖、清晰、可靠”的品牌声音。</li>
+            <li>页面或物料是否出现过度促销化、娱乐化或医疗恐吓表达。</li>
+            <li>不同渠道是否使用了统一模板、统一结尾动作与统一联系方式。</li>
+          </ul>
+        </div>
+
+        <div class="checklist">
+          <h4>组织执行建议</h4>
+          <ul>
+            <li>建立唯一品牌素材库，统一存放 logo、字体、PPT 模板、社媒模板和常用图标。</li>
+            <li>所有外包设计、渠道合作、代理商投放都必须附带本规范执行。</li>
+            <li>指定品牌守护人负责新增模板审核与旧资产淘汰。</li>
+            <li>每季度抽查官网、社媒、门店与销售材料，做一次品牌一致性巡检。</li>
+            <li>将客服标准话术和销售提案模板纳入员工培训体系。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="shell footer-box">
+      <div>合康富乐品牌一致性与视觉规范<br>统一联系方式：info@hekangfule.com<br>0571-56611773<br>浙江省杭州市临平区经济技术开发区临平大道502号1幢7层701室</div>
+      <div>适用于官网、微信公众号、客服与私域、销售提案/PPT、线下物料及其他合康富乐品牌相关宣传</div>
+    </div>
+  </footer>
+</body>
+</html>
