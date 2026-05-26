@@ -752,6 +752,144 @@
         padding: 12px;
       }
     }
+
+    @media print {
+      @page {
+        size: A4;
+        margin: 12mm;
+      }
+
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      html,
+      body {
+        background: var(--white) !important;
+      }
+
+      body {
+        color: var(--ink-900);
+        font-size: 11pt;
+      }
+
+      .shell,
+      .nav {
+        width: 100% !important;
+        max-width: none !important;
+      }
+
+      .hero-wrap {
+        padding: 0 0 12mm;
+      }
+
+      .hero {
+        border-radius: 18px;
+        padding: 28px;
+        box-shadow: none;
+        page-break-inside: avoid;
+        break-inside: avoid;
+      }
+
+      .hero-grid,
+      .grid-2,
+      .grid-3,
+      .grid-4,
+      .compare,
+      .logo-specs {
+        gap: 12px;
+      }
+
+      .nav-wrap {
+        display: none !important;
+      }
+
+      section {
+        padding-top: 18mm;
+        page-break-inside: auto;
+      }
+
+      section[id] {
+        break-before: page;
+        page-break-before: always;
+      }
+
+      section#strategy {
+        break-before: auto;
+        page-break-before: auto;
+      }
+
+      .section-head,
+      .panel,
+      .card,
+      .metric,
+      .checklist,
+      .touchpoint,
+      .swatch,
+      .rule-box,
+      .example-box,
+      .usage-box,
+      .image-rule,
+      .type-sample,
+      .layout-demo,
+      .quote-box,
+      .logo-stage {
+        box-shadow: none !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .panel,
+      .card,
+      .metric,
+      .checklist,
+      .touchpoint,
+      .swatch,
+      .rule-box,
+      .example-box,
+      .usage-box,
+      .image-rule {
+        border-color: var(--line);
+      }
+
+      .section-head h3 {
+        font-size: 24pt;
+      }
+
+      .section-head p,
+      .chapter-desc,
+      .rule-box p,
+      .touchpoint p,
+      .card p {
+        font-size: 10.5pt;
+      }
+
+      .swatch-top {
+        height: 78px;
+      }
+
+      .logo-frame {
+        min-height: 150px;
+      }
+
+      table {
+        font-size: 9.5pt;
+      }
+
+      th,
+      td {
+        padding: 8px 10px;
+      }
+
+      a {
+        text-decoration: none;
+      }
+
+      .footer {
+        padding: 14mm 0 0;
+      }
+    }
   </style>
 </head>
 <body>
